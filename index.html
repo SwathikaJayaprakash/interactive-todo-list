@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Board – To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>My Tasks</h1>
+      <p id="counter" class="counter" aria-live="polite"></p>
+    </header>
+
+    <form id="task-form" class="add" autocomplete="off">
+      <input id="task-input" type="text" placeholder="What needs doing?" maxlength="120" aria-label="New task" required>
+      <button type="submit">Add task</button>
+    </form>
+
+    <nav class="filters" aria-label="Filter tasks">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="active">Active</button>
+      <button class="filter" data-filter="done">Done</button>
+      <button id="clear-done" class="link">Clear completed</button>
+    </nav>
+
+    <ul id="task-list" class="list"></ul>
+    <p id="empty" class="empty" hidden>Nothing here yet. Add your first task above.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
