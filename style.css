@@ -1,0 +1,37 @@
+:root{
+  --bg:#f3efe6; --card:#fffdf8; --ink:#1f2a2e; --muted:#6b767a;
+  --accent:#0f766e; --accent-ink:#fff; --line:#e1dbcc; --danger:#b3261e;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141a1c;--card:#1c2427;--ink:#e8eeee;--muted:#8d9a9e;--accent:#2dd4bf;--accent-ink:#06201d;--line:#2c373b;--danger:#ff8a80}
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:24px 14px}
+.app{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px;align-self:flex-start}
+h1{margin:0;font-size:1.8rem;letter-spacing:-.02em}
+.counter{margin:4px 0 18px;color:var(--muted);font-size:.95rem}
+.add{display:flex;gap:8px;margin-bottom:16px}
+input[type=text]{flex:1;min-width:0;padding:12px 14px;font:inherit;color:var(--ink);
+  background:transparent;border:1.5px solid var(--line);border-radius:10px}
+input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
+button{font:inherit;cursor:pointer}
+.add button{padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.filter{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.filter.active{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.link{margin-left:auto;background:none;border:0;color:var(--muted);text-decoration:underline}
+.list{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.item input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.text{flex:1;min-width:0;word-break:break-word}
+.item.done .text{text-decoration:line-through;color:var(--muted)}
+.edit-input{flex:1;min-width:0;padding:8px 10px;font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--accent);border-radius:8px}
+.actions{display:flex;gap:4px}
+.actions button{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:.85rem}
+.actions .del{color:var(--danger)}
+.empty{text-align:center;color:var(--muted);padding:24px 0 8px}
+@media (max-width:420px){.app{padding:16px}.item{flex-wrap:wrap}.actions{margin-left:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
